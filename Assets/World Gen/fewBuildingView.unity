@@ -340,14 +340,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8f484edcecfd7442b90608559a282b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CellHandler
-  boundDistance: 200
-  numberOfCells: 10
-  minDistance: 20
-  StreetThickness: 6
+  boundDistance: 100
+  numberOfCells: 15
+  minDistance: 15
+  StreetThickness: 5
   streetMaterial: {fileID: 2100000, guid: d57c97cd95636a44e8dcfd5acb607888, type: 2}
   prefabs:
-  - {fileID: 6980791417498387908, guid: 7b189c22d13dbff4bad7cfcd87d907b4, type: 3}
+  - {fileID: 5132662550869475955, guid: 1905e3b44b356d944888bfa84119ac6d, type: 3}
   - {fileID: 5132662550869475955, guid: 7a39d4c4500a7064aaaeafe707446d04, type: 3}
+  - {fileID: 4065848141441655881, guid: b08c5d1c0a3caa545a7dfdc37f357eba, type: 3}
+  - {fileID: 6980791417498387908, guid: 57c1e637cf6da9e49891f1cc22c98e67, type: 3}
   - {fileID: 6980791417498387908, guid: 7ce85c26b25c69843b9febd847a42fd5, type: 3}
   character: {fileID: 1943978459}
 --- !u!4 &1521814612

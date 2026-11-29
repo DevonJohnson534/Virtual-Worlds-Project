@@ -1,4 +1,5 @@
 using BuildingGen;
+using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -17,14 +18,17 @@ public class CellHandler : MonoBehaviour
 
     public List<Voronoi.Cell> cells;
     private List<Voronoi.Cell> streetCells;
+    private List<Vector3> spawnLocations = new List<Vector3>();
 
     public GameObject character;
-    private Vector3 lastPos = Vector3.zero;
+    
+    //private Vector3 lastPos = Vector3.zero;
 
     void Awake()
     {
         Vector2 outerBounds = new Vector2(boundDistance, boundDistance);
         List<Vector2> Points = RandomPoints.getRandomPoints(outerBounds, numberOfCells, minDistance);
+
         VoronoiDiagram voronoi = new VoronoiDiagram(boundDistance);
         cells = voronoi.getCells(Points);
 
@@ -41,6 +45,21 @@ public class CellHandler : MonoBehaviour
         {
             populateCell(streetCells[i]);
         }
+
+        determineSpawnPoints();
+
+        foreach (Vector3 position in spawnLocations)
+        {
+            if(Random.Range(0,2) == 1)
+            {
+                placeEnemy(position);
+            }
+            else
+            {
+                placeLoot(position);
+            }
+        }
+
     }
 
 
@@ -74,20 +93,56 @@ public class CellHandler : MonoBehaviour
         foreach (Voronoi.Cell plot in plots)
         {
 
+            Line[] sides = plot.boundaries;
             Vector3 origin = new Vector3(plot.getCenter().x, 1, plot.getCenter().y);
 
             int x = Mathf.FloorToInt((plot.boundaries[0].getLength() - 2) / 2);
-            int y = Random.Range(10, 20);
+            int y = Random.Range(7, 23);
             int z = Mathf.FloorToInt((plot.boundaries[1].getLength() - 2) / 2);
 
             float rotationY = 180 - Mathf.Rad2Deg * Mathf.Atan2(plot.boundaries[0].getDirection().y, plot.boundaries[0].getDirection().x);
-
-
             Quaternion rotation = Quaternion.Euler(0f, rotationY, 0f);
+            
+            bool small = (x <= 6 && z <= 6);
+            y = small ? y * 2 : y;
+            spawnLocations.Add(origin + new Vector3(0,y * 2,0));
 
-            GameObject instantiated = Instantiate(prefabs[(int)Random.Range(0, prefabs.Length)], origin, rotation);
+
+            int beginIndex = small ? 0 : 2;
+            int prefabIndex = (int)Random.Range(beginIndex, prefabs.Length);
+
+            GameObject instantiated = Instantiate(prefabs[prefabIndex], origin, rotation);
             Vector3Int dimensions = new Vector3Int(x, y, z);
             instantiated.GetComponent<BuildingGenerator>().StartGeneration(dimensions);
         }
     }
+
+    private void determineSpawnPoints()
+    {
+        foreach (Voronoi.Cell c in cells)
+        {
+            Vector2[] corners2D = c.asCorners();
+
+            foreach(Vector2 corner in corners2D)
+            {
+                if(Random.Range(0,corners2D.Length) == 0)
+                {
+                    spawnLocations.Add(new Vector3(corner.x, 1, corner.y));
+                }
+            }
+            
+
+        }
+    }
+
+    private void placeEnemy(Vector3 position)
+    {
+        return;
+    }
+
+    private void placeLoot(Vector3 position)
+    {
+        return;
+    }
+
 }
