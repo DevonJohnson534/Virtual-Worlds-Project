@@ -14,7 +14,7 @@ namespace BuildingGen {
 	{
 		private const string TilePrototypesDirectory = "Assets/Building Gen/Prefabs/Tile prototypes";
 		private const int edgeDist = 1; //this is the distance from the center where the edges are. aka half of tile size
-		private const float comparisonTolerance = 0.0005f; //used when comparing floats
+		private const float comparisonTolerance = 0.00005f; //used when comparing floats
 
 		public Dictionary<string, EdgeInfo> profileToEdgeName { get; private set; }
 		private int nextEdgeName;
@@ -58,6 +58,8 @@ namespace BuildingGen {
 				string path = AssetDatabase.GUIDToAssetPath(guid);
 				GameObject asset = AssetDatabase.LoadAssetAtPath<GameObject>(path);
 				TilePrototype tileProto = asset.GetComponent<TilePrototype>();
+
+				//tileProto.badNeighbors = new NeighborsArray[6];
 
 				if (asset.GetComponent<MeshFilter>() != null)
 				{

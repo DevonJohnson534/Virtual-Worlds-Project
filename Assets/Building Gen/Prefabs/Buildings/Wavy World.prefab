@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4065848141441655881
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8785336230644452318}
+  - component: {fileID: 1767565473202286319}
+  m_Layer: 0
+  m_Name: Wavy World
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8785336230644452318
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4065848141441655881}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1767565473202286319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4065848141441655881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b69762b280da094da4039b58c8775ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingGenerator
+  dimensions: {x: 0, y: 0, z: 0}
+  tileSize: {x: 2, y: 2, z: 2}
+  tilePrototypes:
+  - key: {fileID: -2007500165634898679, guid: 833716a1e31795340a0506f856ee69ab, type: 3}
+    value: 1
+  - key: {fileID: -2007500165634898679, guid: a5e3ba19088168546a9686119339ba24, type: 3}
+    value: 10
+  - key: {fileID: 2293330809889163253, guid: 4183c1dfd69eb9241a3ea674c51f621e, type: 3}
+    value: 5
+  - key: {fileID: -2007500165634898679, guid: 08b6ef853d70487408a906ab21b3c42c, type: 3}
+    value: 1
+  - key: {fileID: -2007500165634898679, guid: 0bb7788dbe54a7b43b23c6f6ffcd45c9, type: 3}
+    value: 1
+  - key: {fileID: -2007500165634898679, guid: 0847d93b36a8f11419097bdb2b738194, type: 3}
+    value: 1
+  - key: {fileID: -2007500165634898679, guid: 4dcf87114577a8e48bd908d837418f98, type: 3}
+    value: 1
+  useBoundaries: 1
+  groundUsesAirBoundary: 0
+  magicTilePrototype: {fileID: 897309065854651706, guid: da10681820c4b0a4db86677c4d363fc7, type: 3}
+  airTilePrototype: {fileID: 2293330809889163253, guid: 4183c1dfd69eb9241a3ea674c51f621e, type: 3}
+  firstCollapseInBottomMiddle: 0
+  useFirstCollapseTile: 0
+  firstCollapseTilePrototype: {fileID: 0}

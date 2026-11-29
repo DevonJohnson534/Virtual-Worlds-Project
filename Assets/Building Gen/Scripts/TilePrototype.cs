@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace BuildingGen
@@ -12,5 +13,13 @@ namespace BuildingGen
 			"\n4 = Y_POS" +
 			"\n5 = Z_POS")]
 		public EdgeInfo[] edges = new EdgeInfo[6];
+		public bool badFirstTile = false;
+		public NeighborsArray[] badNeighbors = new NeighborsArray[6];
+	}
+
+	[Serializable]
+	public class NeighborsArray //this class is just to serialize in the inspector
+	{
+		public TilePrototype[] protos;
 	}
 }
