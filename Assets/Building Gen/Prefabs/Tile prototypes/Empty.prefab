@@ -65,6 +65,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: -2007500165634898679, guid: e2736642180e7674cb2603f7ed4d6d91, type: 3}
+      propertyPath: badNeighbors.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -2007500165634898679, guid: e2736642180e7674cb2603f7ed4d6d91, type: 3}
       propertyPath: edges.Array.data[0].rot
       value: -1
       objectReference: {fileID: 0}
@@ -177,3 +181,5 @@ MonoBehaviour:
     rot: 0
   - edgeName: 0
     rot: 0
+  badFirstTile: 1
+  badNeighbors: []

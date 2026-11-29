@@ -144,3 +144,11 @@ MonoBehaviour:
     rot: -1
   - edgeName: 5
     rot: 1
+  badFirstTile: 0
+  badNeighbors:
+  - protos: []
+  - protos: []
+  - protos: []
+  - protos: []
+  - protos: []
+  - protos: []

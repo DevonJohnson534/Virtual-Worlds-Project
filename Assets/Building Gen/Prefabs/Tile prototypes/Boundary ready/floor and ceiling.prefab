@@ -68,7 +68,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9b02b10bd841a1e479af0751505639a9, type: 2}
+  - {fileID: 2100000, guid: fa4a61468b6c1e34da92a95f79ba66c3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -117,6 +117,14 @@ MonoBehaviour:
     rot: -1
   - edgeName: 15
     rot: -1
+  badFirstTile: 0
+  badNeighbors:
+  - protos: []
+  - protos: []
+  - protos: []
+  - protos: []
+  - protos: []
+  - protos: []
 --- !u!64 &5031634506427080863
 MeshCollider:
   m_ObjectHideFlags: 0

@@ -104,15 +104,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingGen.TilePrototype
   edges:
-  - edgeName: 25
+  - edgeName: 30
     rot: 0
-  - edgeName: 27
+  - edgeName: 32
     rot: 0
-  - edgeName: 25
+  - edgeName: 30
     rot: 0
-  - edgeName: 25
+  - edgeName: 30
     rot: 0
-  - edgeName: 26
+  - edgeName: 31
     rot: 0
-  - edgeName: 25
+  - edgeName: 30
     rot: 0
+  badFirstTile: 0
+  badNeighbors:
+  - protos: []
+  - protos: []
+  - protos: []
+  - protos: []
+  - protos: []
+  - protos: []
