@@ -15,9 +15,11 @@ public class CellHandler : MonoBehaviour
     public Material streetMaterial;
     public GameObject[] prefabs;
 
-    public bool cellsReady = false;
     public List<Voronoi.Cell> cells;
     private List<Voronoi.Cell> streetCells;
+
+    public GameObject character;
+    private Vector3 lastPos = Vector3.zero;
 
     void Awake()
     {
@@ -29,29 +31,49 @@ public class CellHandler : MonoBehaviour
         Streets streets = new Streets(StreetThickness, streetMaterial);
         streets.fillCell(voronoi.bigSquare());
         streetCells = streets.buildStreets(cells);
-        cellsReady = true;
     }
-
 
     private void Start()
     {
-        int limit = (int) Mathf.Min(streetCells.Count, 10);
+        int limit = (int) (Mathf.Min(streetCells.Count, 10));
 
         for(int i = 0; i < limit; i++)
         {
             populateCell(streetCells[i]);
         }
-
     }
+
+
+    /*
+    private void Update()
+    {
+        Vector3 charPos = character.transform.position;
+
+        if (Vector3.Distance(lastPos, charPos) > 64 || lastPos == Vector3.zero)
+        {
+            for (int i = 1; i < streetCells.Count; i++)
+            {
+                Vector3 loc = new Vector3(streetCells[i].getCenter().x, 1, streetCells[i].getCenter().y);
+                if (Vector3.Distance(charPos, loc) <= 40 && !streetCells[i].builtTag)
+                {
+                    populateCell(streetCells[i]);
+                    streetCells[i].builtTag = true;
+                    print("hello");
+                }
+            }
+
+            lastPos = charPos;
+        }
+    }*/
+
 
     private void populateCell(Voronoi.Cell c)
     {
-
         List<Voronoi.Cell> plots = CellBuildings.getConstructionZones(c);
 
         foreach (Voronoi.Cell plot in plots)
         {
-                       
+
             Vector3 origin = new Vector3(plot.getCenter().x, 1, plot.getCenter().y);
 
             int x = Mathf.FloorToInt((plot.boundaries[0].getLength() - 2) / 2);

@@ -340,8 +340,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8f484edcecfd7442b90608559a282b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CellHandler
-  boundDistance: 100
-  numberOfCells: 5
+  boundDistance: 200
+  numberOfCells: 10
   minDistance: 20
   StreetThickness: 6
   streetMaterial: {fileID: 2100000, guid: d57c97cd95636a44e8dcfd5acb607888, type: 2}
@@ -349,7 +349,7 @@ MonoBehaviour:
   - {fileID: 6980791417498387908, guid: 7b189c22d13dbff4bad7cfcd87d907b4, type: 3}
   - {fileID: 5132662550869475955, guid: 7a39d4c4500a7064aaaeafe707446d04, type: 3}
   - {fileID: 6980791417498387908, guid: 7ce85c26b25c69843b9febd847a42fd5, type: 3}
-  cellsReady: 0
+  character: {fileID: 1943978459}
 --- !u!4 &1521814612
 Transform:
   m_ObjectHideFlags: 0
@@ -365,6 +365,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1943978459 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4931152316519065281, guid: c7fd8c9015c8eb442a9ea3002fdf7c05, type: 3}
+  m_PrefabInstance: {fileID: 527396538}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2035793081
 GameObject:
   m_ObjectHideFlags: 0

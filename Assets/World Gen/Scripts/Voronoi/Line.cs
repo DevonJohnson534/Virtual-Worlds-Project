@@ -129,6 +129,14 @@ namespace Voronoi
 
             return (Mathf.Abs(Mathf.Abs(c1) - Mathf.Abs(a1 * point.x + b1 * point.y)) <= 0.001);
         }
+        public bool onLine(Vector2 point, float error)
+        {
+            float a1 = start.y - end.y;
+            float b1 = end.x - start.x;
+            float c1 = a1 * start.x + b1 * start.y;
+
+            return (Mathf.Abs(Mathf.Abs(c1) - Mathf.Abs(a1 * point.x + b1 * point.y)) <= error);
+        }
 
 
         public Vector2 midpoint()
