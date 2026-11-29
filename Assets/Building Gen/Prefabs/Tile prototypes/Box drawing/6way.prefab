@@ -32,6 +32,10 @@ PrefabInstance:
       propertyPath: zMinusEdge
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1010665407276154766, guid: e2736642180e7674cb2603f7ed4d6d91, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 84b2f5e2453e5334eab9663799fe0d17, type: 2}
     - target: {fileID: 1064293165804504076, guid: e2736642180e7674cb2603f7ed4d6d91, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -132,15 +136,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingGen.TilePrototype
   edges:
-  - edgeName: 29
+  - edgeName: 27
     rot: -1
-  - edgeName: 30
+  - edgeName: 28
     rot: -1
-  - edgeName: 29
+  - edgeName: 27
     rot: -1
-  - edgeName: 29
+  - edgeName: 27
     rot: -1
-  - edgeName: 30
+  - edgeName: 28
     rot: -1
-  - edgeName: 29
+  - edgeName: 27
     rot: -1
+  badFirstTile: 0
+  badNeighbors:
+  - protos: []
+  - protos: []
+  - protos: []
+  - protos: []
+  - protos: []
+  - protos: []

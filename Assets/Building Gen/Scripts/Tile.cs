@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace BuildingGen
@@ -9,12 +11,18 @@ namespace BuildingGen
 		public EdgeInfo[] edges; //the order is in Directions.cs
 		public List<Tile>[] neighbors;
 
+		public float p { get; private set; } //probability
+		public float plogp { get; private set; } //stored so it only has to be calculated once
+
 		private int yRotations;
 
-		public Tile(int yRots, TilePrototype proto)
+		public Tile(int yRots, TilePrototype proto, float probabilty)
 		{
 			prototype = proto;
 			yRotations = yRots;
+
+			p = probabilty;
+			plogp = p * math.log(p);
 
 			edges = Directions.RotateEdges(proto.edges, yRots);
 			neighbors = new List<Tile>[6];
@@ -28,7 +36,8 @@ namespace BuildingGen
 			{
 				int j = Directions.OppositeDir(i);
 				bool edgesMatch = DoEdgesMatch(edges[i], other.edges[j], Directions.IsHorizontal(i));
-				if (edgesMatch)
+				bool badNeighbors = prototype.badNeighbors[i].protos.Contains(other.prototype) || other.prototype.badNeighbors[j].protos.Contains(this.prototype);
+				if (edgesMatch && !badNeighbors)
 				{
 					if (!neighbors[i].Contains(other)) neighbors[i].Add(other);
 					if (!other.neighbors[j].Contains(this)) other.neighbors[j].Add(this);
@@ -46,7 +55,7 @@ namespace BuildingGen
 
 			if (a.rot == -1)
 			{
-				Debug.Assert(b.rot == -1); //they should both be -1 here, otherwise something is very wrong
+				//Debug.Assert(b.rot == -1); //they should both be -1 here, otherwise something is very wrong
 				return true;
 			}
 

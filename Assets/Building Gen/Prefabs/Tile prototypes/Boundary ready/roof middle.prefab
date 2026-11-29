@@ -68,7 +68,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9b02b10bd841a1e479af0751505639a9, type: 2}
+  - {fileID: 2100000, guid: 4d9ef12ebff68e842bb7aea5e168cccf, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -105,18 +105,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingGen.TilePrototype
   edges:
-  - edgeName: 28
+  - edgeName: 20
     rot: -1
   - edgeName: 4
     rot: -1
-  - edgeName: 28
+  - edgeName: 20
     rot: -1
-  - edgeName: 28
+  - edgeName: 20
     rot: -1
   - edgeName: 0
     rot: -1
-  - edgeName: 28
+  - edgeName: 20
     rot: -1
+  badFirstTile: 1
+  badNeighbors:
+  - protos: []
+  - protos: []
+  - protos: []
+  - protos: []
+  - protos: []
+  - protos: []
 --- !u!64 &8855723270611088129
 MeshCollider:
   m_ObjectHideFlags: 0

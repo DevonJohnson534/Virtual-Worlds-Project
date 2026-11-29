@@ -7,26 +7,41 @@ namespace BuildingGen
 {
 	public class BuildingGenerator : MonoBehaviour
 	{
-		public Boolean useBoundaries;
-
 		public Vector3Int dimensions; //in tiles
 		public Vector3 tileSize; //the size of each tile in unity units
-		public TilePrototype[] tilePrototypes;
 
+		[SerializeField]
+		[DictionaryDisplay(keyLabel = "Tile Prototype", valueLabel = "Probabilty", keyColumnFraction = 0.6f)]
+		private Dictionary<TilePrototype, float> tilePrototypes = new Dictionary<TilePrototype, float>();
+
+		[Header("Boundaries")]
+		public bool useBoundaries;
+		public bool groundUsesAirBoundary;
+
+		[Header("Special tiles")]
 		public TilePrototype magicTilePrototype;  //the magic tile can be next to anything b/c all -1 edges
 		public TilePrototype airTilePrototype;    //used as the boundary for the sides and top
-		//public TilePrototype groundTilePrototype; //used as the boundary for bottom
+																//public TilePrototype groundTilePrototype; //used as the boundary for bottom
+
+		[Header("First collapse settings")]
+		public bool firstCollapseInBottomMiddle; //otherwise uses a random spot
+		public bool useFirstCollapseTile;
+		public TilePrototype firstCollapseTilePrototype;
 
 		private Tile magicTile;
 		private Tile airTile;
 		//private Tile groundTile;
+		private Tile firstCollapseTile;
 
 		private List<Tile> tileSet;
 		private Cell[,,] cells; //x,y,z
 
+		private bool firstCollapse = true; //gives more control over the first tile that is collapsed
+
 		public void StartGeneration(Vector3Int _dimensions)
 		{
 			dimensions = _dimensions;
+			normalizeProbs();
 			Setup();
 			InitCells();
 			if (useBoundaries) CreateBoundaries();
@@ -40,7 +55,7 @@ namespace BuildingGen
 				{
 					generating = false;
 					Cleanup();
-					Debug.Log("Generation complete");
+					//Debug.Log("Generation complete");
 				}
 				else
 				{
@@ -50,15 +65,30 @@ namespace BuildingGen
 			}
 		}
 
+		private void normalizeProbs()
+		{
+			// normalize all the tile prototype probabilities so they add up to 1
+			float total = 0f;
+			foreach (TilePrototype key in tilePrototypes.Keys.ToList())
+			{
+				tilePrototypes[key] = Math.Max(0.0001f, tilePrototypes[key]); //no zeros
+				total += tilePrototypes[key];
+			}
+			foreach (TilePrototype key in tilePrototypes.Keys.ToList())
+			{
+				tilePrototypes[key] /= total;
+			}
+		}
+
 		private void Setup() //in the future this should maybe be done once and stored, not at runtime. or at least shared between buildings of the same type
 		{
 			//Generate rotated versions of all tile prototypes
 			tileSet = new List<Tile>();
-			foreach (TilePrototype p in tilePrototypes)
+			foreach (var (proto, probability) in tilePrototypes)
 			{
 				for (int i = 0; i < 4; i++)
 				{
-					tileSet.Add(new Tile(i, p));
+					tileSet.Add(new Tile(i, proto, probability/4)); //TODO don't generate 4 and divide by 4 for all of them
 				}
 			}
 
@@ -78,10 +108,12 @@ namespace BuildingGen
 			magicTile = SetupSpecialTile(magicTilePrototype, new Tile[0]);
 			airTile = SetupSpecialTile(airTilePrototype, new Tile[] { magicTile });
 			//groundTile = SetupSpecialTile(groundTilePrototype, new Tile[] { magicTile, airTile});
+			if (useFirstCollapseTile)
+				firstCollapseTile = SetupSpecialTile(firstCollapseTilePrototype, new Tile[] { magicTile, airTile });
 		}
 		private Tile SetupSpecialTile(TilePrototype proto, Tile[] otherSpecials)
 		{
-			Tile specialTile = (new Tile(0, proto));
+			Tile specialTile = (new Tile(0, proto, 10)); //TODO probability?
 			foreach (Tile t in tileSet.Union(otherSpecials))
 			{
 				t.ConsiderNeighboring(specialTile);
@@ -141,28 +173,43 @@ namespace BuildingGen
 							//instantiated.transform.localRotation = airTile.getRotation();
 
 						}
-						////on the bottom, also not a real cell and used for boundary constraint
-						//else if (y == 0)
-						//{
-						//	cells[x, y, z].collapsed = true;
-						//	cells[x, y, z].possibleTiles = new() { groundTile };
-						//	PropagateConstraints(new Vector3Int(x, y, z));
-
-						//	////TEMP DEBUG
-						//	//TilePrototype instantiated = Instantiate(groundTile.prototype, this.transform); //instantiated tiles are children of this building
-						//	//instantiated.transform.localPosition = new Vector3(x * tileSize.x, y * tileSize.y, z * tileSize.z); //TODO -1,-1,-1?
-						//	//instantiated.transform.localRotation = groundTile.getRotation();
-						//}
+						//on the bottom, also not a real cell and used for boundary constraint
+						else if (y == 0 && groundUsesAirBoundary)
+						{
+							cells[x, y, z].collapsed = true;
+							cells[x, y, z].possibleTiles = new() { airTile };
+							PropagateConstraints(new Vector3Int(x, y, z));
+						}
 					}
 				}
 			}
 		}
 
+		private float CalculateEntropy(Cell c)
+		{
+			//Calculates the entropy of a cell, which is like the amount of possibilites it has after considering tile probability
+			//entropy is based on the probability of all of the cells possible tiles https://en.wikipedia.org/wiki/Entropy_(information_theory)
+			float entropy = 0;
+			foreach (Tile t in c.possibleTiles)
+			{
+				entropy -= t.plogp;
+			}
+			return entropy;
+		}
+
 		private List<Vector3Int> FindCollapseCandidates() //TODO this could be a lot faster
 		{
 			//Return a list of the lowest entropy tiles. If everything is collapsed, return null.
+			if (firstCollapse && firstCollapseInBottomMiddle)
+			{
+				int yIndex = 0;
+				if (groundUsesAirBoundary)
+					yIndex = 1;
+				Vector3Int cords = new(dimensions.x/2, yIndex, dimensions.z/2);
+				return new List<Vector3Int>{ cords };
+			}
 
-			int currentE = int.MaxValue;
+			float currentEntropy = int.MaxValue;
 			List<Vector3Int> currentCords = null;
 
 			for (int x = 0; x < dimensions.x; x++)
@@ -176,16 +223,18 @@ namespace BuildingGen
 						if (c.collapsed == true) continue; //skip collapsed cells
 						else if (c.possibleTiles.Count == 0) //avoid impossible collapses by adding the magic tile
 						{
-							Debug.Log("possible tiles is zero, but not collapsed. adding magic tile.");
+							//Debug.Log("possible tiles is zero, but not collapsed. adding magic tile.");
 							c.possibleTiles.Add(magicTile);
 						}
 
-						if (c.possibleTiles.Count < currentE) //new lowest entropy found
+						float entropy = CalculateEntropy(c);
+
+						if (entropy < currentEntropy) //new lowest entropy found
 						{
-							currentE = c.possibleTiles.Count;
+							currentEntropy = entropy;
 							currentCords = new List<Vector3Int> { new Vector3Int(x, y, z) };
 						}
-						else if (c.possibleTiles.Count == currentE)
+						else if (entropy == currentEntropy)
 						{
 							currentCords.Add(new Vector3Int(x, y, z));
 						}
@@ -202,7 +251,39 @@ namespace BuildingGen
 				return dimensions - new Vector3(2, 0, 2);
 			else return dimensions;
 		}
+		private Tile PickTileForCollapse(List<Tile> tiles)
+		{
+			if (firstCollapse) //limit first collapse options
+			{
+				firstCollapse = false;
+				if (useFirstCollapseTile)
+				{
+					return firstCollapseTile;
+				}
+				for (int i = tiles.Count - 1; i >= 0; i--)
+				{
+					if (tiles[i].prototype.badFirstTile)
+					{
+						tiles.RemoveAt(i);
+					}
+				}
+			}
 
+			float total = 0f; //since the p's won't actually add to one
+			for (int i = 0; i < tiles.Count; i++)
+			{
+				total += tiles[i].p;
+			}
+
+			float roll = UnityEngine.Random.Range(0f, total);
+			for (int i = 0; i < tiles.Count; i++)
+			{
+				if (roll <= tiles[i].p)
+					return tiles[i];
+				roll -= tiles[i].p;
+			}
+			return tiles[tiles.Count - 1];
+		}
 		private Vector3Int CollapseCell(List<Vector3Int> candidates)
 		{
 			//Collapses a random candiate cell to to a single tile and instantiates that tile.
@@ -211,15 +292,19 @@ namespace BuildingGen
 			Cell collapsingCell = cells[cords.x, cords.y, cords.z];
 			collapsingCell.collapsed = true;
 
-			int TileIndex = UnityEngine.Random.Range(0, collapsingCell.possibleTiles.Count);
-			Tile collapsedTile = collapsingCell.possibleTiles[TileIndex];
+			Tile collapsedTile = PickTileForCollapse(collapsingCell.possibleTiles);
 			collapsingCell.possibleTiles = new List<Tile> { collapsedTile };
 
 			TilePrototype instantiated = Instantiate(collapsedTile.prototype, this.transform); //instantiated tiles are children of this building
 
+			//instantiate the tile in the correct spot
 			Vector3 boundaryOffset;
 			if (useBoundaries)
+			{
 				boundaryOffset = new Vector3(1, 0, 1);
+				if (groundUsesAirBoundary)
+					boundaryOffset = new Vector3(1, 1, 1);
+			}
 			else
 				boundaryOffset = Vector3.zero;
 
