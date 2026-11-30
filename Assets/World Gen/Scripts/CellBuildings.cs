@@ -27,11 +27,8 @@ public class CellBuildings
             }
 
         }
-
-
         return rectangles;
     }
-
 
 
     private static Cell branchPlotting(Cell superCell, Cell branchedFrom, int borderIndex, List<Cell> all)
@@ -69,7 +66,6 @@ public class CellBuildings
         }
 
         Line crossingLine = new Line(intersect1.Value, intersect2.Value);
-        Debug.Log("split: " + crossingLine.toString());
 
         Cell subCell = superCell.splitCell(crossingLine, true);
 

@@ -12,6 +12,7 @@ namespace Voronoi
         private Vector2? point = null;
         private Vector2? centroid;
 
+        public bool builtTag = false;
 
         public Cell(Vector2[] corners)
         {
@@ -124,18 +125,16 @@ namespace Voronoi
 
             for (int i = 0; i < boundaries.Length; i++)
             {
-                if (boundaries[i].onLine(corner1))
+                if (boundaries[i].onLine(corner1, 0.75f))
                 {
                     index1 = i;
                 }
 
-                if (boundaries[i].onLine(corner2))
+                if (boundaries[i].onLine(corner2, 0.75f))
                 {
                     index2 = i;
                 }
             }
-
-
 
             List<Line> newCell = new List<Line>();
             if (right)

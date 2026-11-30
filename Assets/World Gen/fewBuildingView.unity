@@ -241,7 +241,7 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
-  m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
+  m_Color: {r: 0.5891753, g: 0.5747152, b: 0.5943396, a: 1}
   m_Intensity: 1
   m_Range: 10
   m_SpotAngle: 30
@@ -341,15 +341,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CellHandler
   boundDistance: 100
-  numberOfCells: 5
-  minDistance: 20
-  StreetThickness: 6
-  streetMaterial: {fileID: 2100000, guid: 9b02b10bd841a1e479af0751505639a9, type: 2}
+  numberOfCells: 20
+  minDistance: 15
+  StreetThickness: 5
+  streetMaterial: {fileID: 2100000, guid: d57c97cd95636a44e8dcfd5acb607888, type: 2}
   prefabs:
-  - {fileID: 6980791417498387908, guid: 85ef38fe621dafb41b9494f2cf3167ba, type: 3}
+  - {fileID: 5132662550869475955, guid: 1905e3b44b356d944888bfa84119ac6d, type: 3}
   - {fileID: 5132662550869475955, guid: 7a39d4c4500a7064aaaeafe707446d04, type: 3}
+  - {fileID: 4065848141441655881, guid: b08c5d1c0a3caa545a7dfdc37f357eba, type: 3}
+  - {fileID: 6980791417498387908, guid: 57c1e637cf6da9e49891f1cc22c98e67, type: 3}
   - {fileID: 6980791417498387908, guid: 7ce85c26b25c69843b9febd847a42fd5, type: 3}
-  cellsReady: 0
+  character: {fileID: 1943978459}
 --- !u!4 &1521814612
 Transform:
   m_ObjectHideFlags: 0
@@ -365,6 +367,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1943978459 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4931152316519065281, guid: c7fd8c9015c8eb442a9ea3002fdf7c05, type: 3}
+  m_PrefabInstance: {fileID: 527396538}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2035793081
 GameObject:
   m_ObjectHideFlags: 0
