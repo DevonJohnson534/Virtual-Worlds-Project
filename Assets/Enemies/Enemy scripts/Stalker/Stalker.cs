@@ -41,7 +41,10 @@ namespace VirtualWorlds.FSM
         [SerializeField]
         public PlayerSensor attackSensor;
         [SerializeField]
+        public PlayerSensor spotSensor;
+        [SerializeField]
         public GrabSensor grabSensor;
+        
 
         [Header("Hiding spot goodness.")]
         [SerializeField]

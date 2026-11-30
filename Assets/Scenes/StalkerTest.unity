@@ -11456,6 +11456,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1164158140945097510, guid: 78e964ed43b495840837cb08ab4adf87, type: 3}
+      propertyPath: deathSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 13c822d5fa4218946ba834d7c9715edd, type: 3}
+    - target: {fileID: 1164158140945097510, guid: 78e964ed43b495840837cb08ab4adf87, type: 3}
+      propertyPath: hurtSounds.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1164158140945097510, guid: 78e964ed43b495840837cb08ab4adf87, type: 3}
+      propertyPath: 'hurtSounds.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 2efa4bf48d395594da2b0419add5760e, type: 3}
+    - target: {fileID: 1164158140945097510, guid: 78e964ed43b495840837cb08ab4adf87, type: 3}
+      propertyPath: 'hurtSounds.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 5770dcd4a1cb57d458e61e73cb12fbac, type: 3}
+    - target: {fileID: 1164158140945097510, guid: 78e964ed43b495840837cb08ab4adf87, type: 3}
+      propertyPath: 'hurtSounds.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 368b7516ea9c30e4e9246371720a907d, type: 3}
     - target: {fileID: 2012390861776711188, guid: 78e964ed43b495840837cb08ab4adf87, type: 3}
       propertyPath: m_Name
       value: Char W Death
@@ -11517,7 +11537,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 78e964ed43b495840837cb08ab4adf87, type: 3}
---- !u!1001 &4685022958327769465
+--- !u!1001 &4260619500891250190
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -11525,73 +11545,73 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1128249811632308454, guid: e8117d9079efb364d8233e1678a12d56, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 44089779}
-    - target: {fileID: 1128249811632308454, guid: e8117d9079efb364d8233e1678a12d56, type: 3}
-      propertyPath: playerInput
-      value: 
-      objectReference: {fileID: 1911343866}
-    - target: {fileID: 1128249811632308454, guid: e8117d9079efb364d8233e1678a12d56, type: 3}
-      propertyPath: playerCamera
-      value: 
-      objectReference: {fileID: 755588858}
-    - target: {fileID: 2305885926593755521, guid: e8117d9079efb364d8233e1678a12d56, type: 3}
+    - target: {fileID: 2755849882077628676, guid: 8d3d7fd7110a87941859d07a7afb7447, type: 3}
       propertyPath: m_Name
       value: The stalker
       objectReference: {fileID: 0}
-    - target: {fileID: 3119859454414234427, guid: e8117d9079efb364d8233e1678a12d56, type: 3}
+    - target: {fileID: 3275645736686605246, guid: 8d3d7fd7110a87941859d07a7afb7447, type: 3}
       propertyPath: m_LocalPosition.x
       value: -18.8
       objectReference: {fileID: 0}
-    - target: {fileID: 3119859454414234427, guid: e8117d9079efb364d8233e1678a12d56, type: 3}
+    - target: {fileID: 3275645736686605246, guid: 8d3d7fd7110a87941859d07a7afb7447, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.0000000063523657
       objectReference: {fileID: 0}
-    - target: {fileID: 3119859454414234427, guid: e8117d9079efb364d8233e1678a12d56, type: 3}
+    - target: {fileID: 3275645736686605246, guid: 8d3d7fd7110a87941859d07a7afb7447, type: 3}
       propertyPath: m_LocalPosition.z
       value: 47.1
       objectReference: {fileID: 0}
-    - target: {fileID: 3119859454414234427, guid: e8117d9079efb364d8233e1678a12d56, type: 3}
+    - target: {fileID: 3275645736686605246, guid: 8d3d7fd7110a87941859d07a7afb7447, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 3119859454414234427, guid: e8117d9079efb364d8233e1678a12d56, type: 3}
+    - target: {fileID: 3275645736686605246, guid: 8d3d7fd7110a87941859d07a7afb7447, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3119859454414234427, guid: e8117d9079efb364d8233e1678a12d56, type: 3}
+    - target: {fileID: 3275645736686605246, guid: 8d3d7fd7110a87941859d07a7afb7447, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3119859454414234427, guid: e8117d9079efb364d8233e1678a12d56, type: 3}
+    - target: {fileID: 3275645736686605246, guid: 8d3d7fd7110a87941859d07a7afb7447, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3119859454414234427, guid: e8117d9079efb364d8233e1678a12d56, type: 3}
+    - target: {fileID: 3275645736686605246, guid: 8d3d7fd7110a87941859d07a7afb7447, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3119859454414234427, guid: e8117d9079efb364d8233e1678a12d56, type: 3}
+    - target: {fileID: 3275645736686605246, guid: 8d3d7fd7110a87941859d07a7afb7447, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3119859454414234427, guid: e8117d9079efb364d8233e1678a12d56, type: 3}
+    - target: {fileID: 3275645736686605246, guid: 8d3d7fd7110a87941859d07a7afb7447, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4877959850257842028, guid: 8d3d7fd7110a87941859d07a7afb7447, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 44089779}
+    - target: {fileID: 4877959850257842028, guid: 8d3d7fd7110a87941859d07a7afb7447, type: 3}
+      propertyPath: playerInput
+      value: 
+      objectReference: {fileID: 1911343866}
+    - target: {fileID: 4877959850257842028, guid: 8d3d7fd7110a87941859d07a7afb7447, type: 3}
+      propertyPath: playerCamera
+      value: 
+      objectReference: {fileID: 755588858}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: e8117d9079efb364d8233e1678a12d56, type: 3}
+  m_SourcePrefab: {fileID: 100100000, guid: 8d3d7fd7110a87941859d07a7afb7447, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1888568290}
-  - {fileID: 4685022958327769465}
+  - {fileID: 4260619500891250190}
   - {fileID: 994288035507177313}
   - {fileID: 1321338326}
   - {fileID: 1767550863}
