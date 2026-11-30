@@ -8,11 +8,11 @@ public class Bullet : MonoBehaviour
 	public float movespeed = 2f;
 	public int damage = 5;
 
-	private Rigidbody rigidbody;
+	private Rigidbody rb;
 
 	void Awake()
 	{
-		rigidbody = GetComponent<Rigidbody>();
+		rb = GetComponent<Rigidbody>();
 		Invoke(nameof(DestroyBullet), autoDestroyTime);
 	}
 
@@ -20,19 +20,18 @@ public class Bullet : MonoBehaviour
 	public void Launch(Vector3 position, Vector3 direction)
 	{
 		transform.SetPositionAndRotation(position, Quaternion.LookRotation(direction));
-		rigidbody.linearVelocity = direction.normalized * movespeed;
+		rb.linearVelocity = direction.normalized * movespeed;
 	}
 
-	private void OnTriggerEnter(Collider other)
+	private void OnCollisionEnter(Collision collision)
 	{
-		//print("collision with" + other.gameObject.name);
-		if (other.TryGetComponent(out Damageable damageable))
+		//Debug.Log(collision.collider.name);
+		if (collision.collider.TryGetComponent(out Damageable damageable))
 		{
 			damageable.TakeDamage(damage);
 		}
 		DestroyBullet();
 	}
-
 	private void DestroyBullet()
 	{
 		CancelInvoke(nameof(DestroyBullet));

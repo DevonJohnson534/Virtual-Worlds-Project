@@ -3,69 +3,92 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    private CharacterController _characterController;
-    public Transform CameraTransform;
-    public float MovementSpeed = 10f, sprintMultiplier = 1.6f, RotationSpeed = 0.1f, JumpForce = 10f, Gravity = -30f;
-    public float MinPitch = -85f, MaxPitch = 85f;
+	private CharacterController _characterController;
+	public Transform CameraTransform;
+	public float MovementSpeed = 10f, sprintMultiplier = 1.6f, RotationSpeed = 0.1f, JumpForce = 10f, Gravity = -30f;
+	public float MinPitch = -85f, MaxPitch = 85f;
 
-    // The time in seconds it takes to reach target movement speed. Smaller = snappier
-    public float AccelTime = 0.1f;
+	// The time in seconds it takes to reach target movement speed. Smaller = snappier
+	public float AccelTime = 0.1f;
+	private float lastAttackTime;
 
-    private float _rotationY;
-    private float _rotationX;
-    private float _vertVelocity;
+	public Bullet bullet;
+	public float attackCooldown = 0.1f;
+	public Transform launchSpot;
+	public ParticleSystem shootParticleSystem;
+	public AudioClip shootSound;
 
-    private Vector3 _horizontalVelocity;
-    private Vector3 _smoothDampRef;
-    void Start()
-    {
-        _characterController = GetComponent<CharacterController>();
-    }
+	private float _rotationY;
+	private float _rotationX;
+	private float _vertVelocity;
 
-    public void Move(Vector2 movementVector, bool isSprinting)
-    {
-        if (_characterController.isGrounded && _vertVelocity < 0f)
-        {
-            _vertVelocity = -2f; // small push keeps the controller grounded
-        }
+	private Vector3 _horizontalVelocity;
+	private Vector3 _smoothDampRef;
+	private AudioSource audioSource;
+	void Start()
+	{
+		_characterController = GetComponent<CharacterController>();
+		audioSource = GetComponent<AudioSource>();
+		lastAttackTime = Time.time;
 
-        _vertVelocity += Gravity * Time.deltaTime;
+	}
 
-        float speed = isSprinting ? MovementSpeed * sprintMultiplier : MovementSpeed;
+	public void Move(Vector2 movementVector, bool isSprinting)
+	{
+		if (_characterController.isGrounded && _vertVelocity < 0f)
+		{
+			_vertVelocity = -2f; // small push keeps the controller grounded
+		}
 
-        Vector2 input = Vector2.ClampMagnitude(movementVector, 1f);
-        Vector3 targetVelocity = (transform.forward * input.y + transform.right * input.x) * speed;
+		_vertVelocity += Gravity * Time.deltaTime;
 
-        _horizontalVelocity = Vector3.SmoothDamp(_horizontalVelocity, targetVelocity, ref _smoothDampRef, AccelTime);
+		float speed = isSprinting ? MovementSpeed * sprintMultiplier : MovementSpeed;
 
-        Vector3 move = _horizontalVelocity;
-        move.y = _vertVelocity;
+		Vector2 input = Vector2.ClampMagnitude(movementVector, 1f);
+		Vector3 targetVelocity = (transform.forward * input.y + transform.right * input.x) * speed;
 
-        _characterController.Move(move * Time.deltaTime);
-    }
+		_horizontalVelocity = Vector3.SmoothDamp(_horizontalVelocity, targetVelocity, ref _smoothDampRef, AccelTime);
 
-    public void Rotate(Vector2 rotationVector)
-    {
-        _rotationY += rotationVector.x * RotationSpeed;
-        transform.localRotation = Quaternion.Euler(0, _rotationY, 0);
+		Vector3 move = _horizontalVelocity;
+		move.y = _vertVelocity;
 
-        _rotationX -= rotationVector.y * RotationSpeed;
-        _rotationX = Mathf.Clamp(_rotationX, MinPitch, MaxPitch);
-        CameraTransform.localRotation = Quaternion.Euler(_rotationX, 0, 0);
-    }
+		_characterController.Move(move * Time.deltaTime);
+	}
 
-    public void ResetRotation()
-    {
-        _rotationX = 0; 
-        transform.localRotation = Quaternion.Euler(0, transform.rotation.y * -1, 0);
-        CameraTransform.localRotation = Quaternion.Euler(CameraTransform.rotation.x * -1, 0, 0);
-    }
+	public void Rotate(Vector2 rotationVector)
+	{
+		_rotationY += rotationVector.x * RotationSpeed;
+		transform.localRotation = Quaternion.Euler(0, _rotationY, 0);
 
-    public void Jump()
-    {
-        if (_characterController.isGrounded)
-        {
-            _vertVelocity = JumpForce;
-        }
-    }
+		_rotationX -= rotationVector.y * RotationSpeed;
+		_rotationX = Mathf.Clamp(_rotationX, MinPitch, MaxPitch);
+		CameraTransform.localRotation = Quaternion.Euler(_rotationX, 0, 0);
+	}
+
+	public void ResetRotation()
+	{
+		_rotationX = 0;
+		transform.localRotation = Quaternion.Euler(0, transform.rotation.y * -1, 0);
+		CameraTransform.localRotation = Quaternion.Euler(CameraTransform.rotation.x * -1, 0, 0);
+	}
+
+	public void Jump()
+	{
+		if (_characterController.isGrounded)
+		{
+			_vertVelocity = JumpForce;
+		}
+	}
+
+	public void Shoot()
+	{
+		if (lastAttackTime + attackCooldown <= Time.time)
+		{
+			Bullet b = Instantiate(bullet);
+			b.Launch(launchSpot.position, launchSpot.forward);
+			//shootParticleSystem.Play();
+			audioSource.PlayOneShot(shootSound, 0.1f);
+			lastAttackTime = Time.time;
+		}
+	}
 }
