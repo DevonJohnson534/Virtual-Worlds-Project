@@ -109,7 +109,7 @@ public class StalkState : StalkerAttackBase
                 spots[i] = null;
             }
 
-            int hits = Physics.OverlapSphereNonAlloc(stalker.transform.position, stalker.stalkSensor.GetComponent<SphereCollider>().radius, spots, hideableLayers);
+            int hits = Physics.OverlapBoxNonAlloc(stalker.transform.position, stalker.spotSensor.GetComponent<BoxCollider>().size, spots, stalker.transform.rotation, hideableLayers);
             System.Array.Sort(spots, SpotsSort);
             if (!spots.Contains(target.GetComponent<CharacterController>()))
             {
