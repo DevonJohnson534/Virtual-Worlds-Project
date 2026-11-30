@@ -132,8 +132,6 @@ namespace Voronoi
 
                 if (boundaries[i].onLine(corner2, 0.75f))
                 {
-                    Debug.Log(boundaries[i].toString());
-                    Debug.Log(corner2);
                     index2 = i;
                 }
             }

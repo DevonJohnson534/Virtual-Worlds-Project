@@ -39,7 +39,7 @@ public class CellHandler : MonoBehaviour
 
     private void Start()
     {
-        int limit = (int) (Mathf.Min(streetCells.Count, 10));
+        int limit = (int) (Mathf.Min(streetCells.Count, 20));
 
         for(int i = 0; i < limit; i++)
         {
@@ -99,15 +99,12 @@ public class CellHandler : MonoBehaviour
             int x = Mathf.FloorToInt((plot.boundaries[0].getLength() - 2) / 2);
             int y = Random.Range(7, 23);
             int z = Mathf.FloorToInt((plot.boundaries[1].getLength() - 2) / 2);
+            spawnLocations.Add(origin + new Vector3(0,y * 2,0));
 
             float rotationY = 180 - Mathf.Rad2Deg * Mathf.Atan2(plot.boundaries[0].getDirection().y, plot.boundaries[0].getDirection().x);
             Quaternion rotation = Quaternion.Euler(0f, rotationY, 0f);
             
-            bool small = (x <= 6 && z <= 6);
-            y = small ? y * 2 : y;
-            spawnLocations.Add(origin + new Vector3(0,y * 2,0));
-
-
+            bool small = (x <= 5 && z <= 5);
             int beginIndex = small ? 0 : 2;
             int prefabIndex = (int)Random.Range(beginIndex, prefabs.Length);
 

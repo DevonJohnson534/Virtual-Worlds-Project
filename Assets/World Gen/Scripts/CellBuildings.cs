@@ -93,7 +93,7 @@ public class CellBuildings
     public static bool validSize(Cell cell)
     {
         Line[] boundaries = cell.boundaries;
-        return (boundaries[0].getLength() > 6 && boundaries[1].getLength() > 6);
+        return (boundaries[0].getLength() > 2 && boundaries[1].getLength() > 2);
     }
 
 

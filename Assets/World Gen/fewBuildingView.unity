@@ -341,7 +341,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CellHandler
   boundDistance: 100
-  numberOfCells: 15
+  numberOfCells: 20
   minDistance: 15
   StreetThickness: 5
   streetMaterial: {fileID: 2100000, guid: d57c97cd95636a44e8dcfd5acb607888, type: 2}
