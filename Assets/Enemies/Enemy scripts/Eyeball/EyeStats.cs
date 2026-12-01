@@ -1,6 +1,5 @@
 using UnityEngine;
-using UnityEngine.InputSystem.Utilities;
-using UnityEngine.SceneManagement;
+using VirtualWorlds.FSM;
 
 public class EyeStats : MonoBehaviour
 {
@@ -8,19 +7,23 @@ public class EyeStats : MonoBehaviour
     public AudioClip[] hurtSounds;
     public AudioClip deathSound;
     public Health health;
-    public Rigidbody rb;
 
-    private void Start()
-    {
+    public ParticleSystem damageParticles;
+	 public ParticleSystem explodeParticles;
+
+
+	private void Start()
+   {
         health.OnTakeDamage += TakeDamage;
         health.OnDeath += Die;
         audioSource = GetComponent<AudioSource>();
-    }
+   }
 
 
     private void TakeDamage(int damage)
     {
-        if (!audioSource.isPlaying)
+		  damageParticles.Play();
+		  if (!audioSource.isPlaying)
         {
             //audioSource.PlayOneShot(hurtSound);
             audioSource.PlayOneShot(hurtSounds[Random.Range(0, hurtSounds.Length)], 0.5f);
@@ -30,12 +33,11 @@ public class EyeStats : MonoBehaviour
     private void Die(Vector3 position)
     {
         audioSource.PlayOneShot(deathSound);
-        Vector3 backwardDirection = -transform.forward;
-        
-        backwardDirection.y += 0.2f;
-        backwardDirection.Normalize();
-        rb.AddForce(backwardDirection * 200, ForceMode.VelocityChange);
-        Destroy(gameObject, 2.5f);
+
+        transform.parent.GetComponent<Eyeball>().enabled = false;
+        transform.Find("eyeball").gameObject.SetActive(false);
+		  explodeParticles.Play();
+		  Destroy(transform.parent,2);
     }
 }
 
