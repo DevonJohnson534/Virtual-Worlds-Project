@@ -296,6 +296,7 @@ namespace BuildingGen
 			collapsingCell.possibleTiles = new List<Tile> { collapsedTile };
 
 			TilePrototype instantiated = Instantiate(collapsedTile.prototype, this.transform); //instantiated tiles are children of this building
+			instantiated.gameObject.layer = this.gameObject.layer;
 
 			//instantiate the tile in the correct spot
 			Vector3 boundaryOffset;

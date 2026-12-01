@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4294781208435419437}
   - component: {fileID: 4939041750744746964}
   - component: {fileID: 3566961146663697119}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: playerBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
