@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1767565473202286319, guid: 53dc179d373bd3849a178391f18f76d1, type: 3}
       propertyPath: tilePrototypes.Array.size
-      value: 19
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 1767565473202286319, guid: 53dc179d373bd3849a178391f18f76d1, type: 3}
       propertyPath: firstCollapseInBottomMiddle
@@ -199,7 +199,7 @@ PrefabInstance:
     - target: {fileID: 1767565473202286319, guid: 53dc179d373bd3849a178391f18f76d1, type: 3}
       propertyPath: tilePrototypes.Array.data[19].key
       value: 
-      objectReference: {fileID: -2007500165634898679, guid: 51253c1e3120da84c806979c78cd4334, type: 3}
+      objectReference: {fileID: -2007500165634898679, guid: 7553127e1a6fed34da61260902330f5c, type: 3}
     - target: {fileID: 1767565473202286319, guid: 53dc179d373bd3849a178391f18f76d1, type: 3}
       propertyPath: tilePrototypes.Array.data[20].key
       value: 
@@ -282,7 +282,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1767565473202286319, guid: 53dc179d373bd3849a178391f18f76d1, type: 3}
       propertyPath: tilePrototypes.Array.data[19].value
-      value: 0.05
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 1767565473202286319, guid: 53dc179d373bd3849a178391f18f76d1, type: 3}
       propertyPath: tilePrototypes.Array.data[20].value
@@ -290,7 +290,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4065848141441655881, guid: 53dc179d373bd3849a178391f18f76d1, type: 3}
       propertyPath: m_Name
-      value: Gifford Neighborhood
+      value: Gifford neighborhood
       objectReference: {fileID: 0}
     - target: {fileID: 8785336230644452318, guid: 53dc179d373bd3849a178391f18f76d1, type: 3}
       propertyPath: m_LocalPosition.x

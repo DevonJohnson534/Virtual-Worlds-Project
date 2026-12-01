@@ -37,7 +37,7 @@ public class EyeStats : MonoBehaviour
         transform.parent.GetComponent<Eyeball>().enabled = false;
         transform.Find("eyeball").gameObject.SetActive(false);
 		  explodeParticles.Play();
-		  Destroy(transform.parent,2);
+		  Destroy(transform.parent.gameObject,2);
     }
 }
 
