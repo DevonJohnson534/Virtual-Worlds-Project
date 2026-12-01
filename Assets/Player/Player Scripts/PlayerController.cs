@@ -8,10 +8,13 @@ public class PlayerController : MonoBehaviour
 	public float MovementSpeed = 10f, sprintMultiplier = 1.6f, RotationSpeed = 0.1f, JumpForce = 10f, Gravity = -30f;
 	public float MinPitch = -85f, MaxPitch = 85f;
 
+	public bool freeze;
+
 	// The time in seconds it takes to reach target movement speed. Smaller = snappier
 	public float AccelTime = 0.1f;
 	private float lastAttackTime;
 
+	[Header("Shooting")]
 	public Bullet bullet;
 	public float attackCooldown = 0.1f;
 	public Transform launchSpot;
@@ -25,17 +28,55 @@ public class PlayerController : MonoBehaviour
 	private Vector3 _horizontalVelocity;
 	private Vector3 _smoothDampRef;
 	private AudioSource audioSource;
+
+	[Header("Grapple Pull")]
+	public float grapplePullSpeed = 25f;
+	public float grappleStopDistance = 1.5f;
+
+	private bool _isPulling;
+	private Vector3 _pullTarget;
+	public bool IsPulling => _isPulling;
+
 	void Start()
 	{
 		_characterController = GetComponent<CharacterController>();
 		audioSource = GetComponent<AudioSource>();
 		lastAttackTime = Time.time;
 
+
 	}
 
-	public void Move(Vector2 movementVector, bool isSprinting)
+    public void Move(Vector2 movementVector, bool isSprinting)
 	{
-		if (_characterController.isGrounded && _vertVelocity < 0f)
+        if (freeze)
+        {
+            _horizontalVelocity = Vector3.zero;
+            _smoothDampRef = Vector3.zero;
+            _vertVelocity = 0f;
+            return;
+        }
+
+        if (_isPulling)
+        {
+            Vector3 toTarget = _pullTarget - transform.position;
+
+            if (toTarget.magnitude <= grappleStopDistance)
+            {
+                StopPull();
+                return;
+            }
+
+            float step = Mathf.Min(grapplePullSpeed * Time.deltaTime, toTarget.magnitude);
+            CollisionFlags flags = _characterController.Move(toTarget.normalized * step);
+
+            // Hit a wall or ceiling on the way: end the pull so you can't get stuck
+            if ((flags & (CollisionFlags.Sides | CollisionFlags.Above)) != 0)
+                StopPull();
+
+            return;
+        }
+
+        if (_characterController.isGrounded && _vertVelocity < 0f)
 		{
 			_vertVelocity = -2f; // small push keeps the controller grounded
 		}
@@ -74,6 +115,9 @@ public class PlayerController : MonoBehaviour
 
 	public void Jump()
 	{
+		if (freeze) return;
+		if (_isPulling) return;
+
 		if (_characterController.isGrounded)
 		{
 			_vertVelocity = JumpForce;
@@ -91,4 +135,20 @@ public class PlayerController : MonoBehaviour
 			lastAttackTime = Time.time;
 		}
 	}
+
+    public void StartPull(Vector3 target)
+    {
+        _isPulling = true;
+        _pullTarget = target;
+        _horizontalVelocity = Vector3.zero;
+        _smoothDampRef = Vector3.zero;
+        _vertVelocity = 0f;
+    }
+
+    public void StopPull()
+    {
+        if (!_isPulling) return;
+        _isPulling = false;
+        _vertVelocity = 0f;   // so you don't drop with built-up gravity afterward
+    }
 }
