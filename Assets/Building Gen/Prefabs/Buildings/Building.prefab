@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8785336230644452318}
   - component: {fileID: 1767565473202286319}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Building
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47,5 +47,10 @@ MonoBehaviour:
   dimensions: {x: 0, y: 0, z: 0}
   tileSize: {x: 2, y: 2, z: 2}
   tilePrototypes: []
+  useBoundaries: 0
+  groundUsesAirBoundary: 0
   magicTilePrototype: {fileID: 897309065854651706, guid: e28a15960b4cfcc4ebbd367af567bd7f, type: 3}
   airTilePrototype: {fileID: 2293330809889163253, guid: 4183c1dfd69eb9241a3ea674c51f621e, type: 3}
+  firstCollapseInBottomMiddle: 0
+  useFirstCollapseTile: 0
+  firstCollapseTilePrototype: {fileID: 0}
