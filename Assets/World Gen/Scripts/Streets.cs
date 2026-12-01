@@ -55,7 +55,7 @@ public class Streets
 
 				inBoundaries[i] = new Line(topVerticies[3], topVerticies[2]);
 
-				/*GameObject go = new GameObject("Mesh", typeof(MeshFilter), typeof(MeshRenderer), typeof(MeshCollider));
+				GameObject go = new GameObject("Mesh", typeof(MeshFilter), typeof(MeshRenderer), typeof(MeshCollider));
 				
 				go.transform.localScale = new Vector3(1, 1, 1);
 				Mesh mesh = getMesh(topVerticies);
@@ -65,7 +65,7 @@ public class Streets
 				go.transform.parent = parent.transform;
 
                 go.name = "street of point: " + count;
-                */
+                
                 
             }
 
@@ -90,7 +90,7 @@ public class Streets
         Vector3[] worldVerticies = new Vector3[topVerticies.Length];
         for (int i = 0; i < topVerticies.Length; i++)
         {
-            worldVerticies[i] = new Vector3(topVerticies[i].x, 0, topVerticies[i].y);
+            worldVerticies[i] = new Vector3(topVerticies[i].x, -0.09f, topVerticies[i].y);
         }
         int[] triangles = new int[6];
         triangles[0] = 0;
