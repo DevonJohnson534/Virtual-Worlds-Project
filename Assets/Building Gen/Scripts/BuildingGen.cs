@@ -9,6 +9,7 @@ namespace BuildingGen
 	{
 		public Vector3Int dimensions; //in tiles
 		public Vector3 tileSize; //the size of each tile in unity units
+		public bool enforceMinSize=false; //it must be at least 5x5
 
 		[SerializeField]
 		[DictionaryDisplay(keyLabel = "Tile Prototype", valueLabel = "Probabilty", keyColumnFraction = 0.6f)]
@@ -41,6 +42,9 @@ namespace BuildingGen
 		public void StartGeneration(Vector3Int _dimensions)
 		{
 			dimensions = _dimensions;
+			if (enforceMinSize)
+				dimensions = new Vector3Int(Math.Max(dimensions.x,5), dimensions.y, Math.Max(dimensions.z, 5));
+
 			normalizeProbs();
 			Setup();
 			InitCells();
