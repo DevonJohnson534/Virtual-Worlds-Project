@@ -26,8 +26,6 @@ namespace VirtualWorlds.FSM
 		public AudioSource AudioSource { get; private set; }
 		public AudioClip[] shootSounds;
 		public AudioClip idleSound;
-		public AudioClip[] hurtSounds; //TODO play
-		public AudioClip deathSound; //TODO play
 
 		[Header("References")]
 		[SerializeField]
