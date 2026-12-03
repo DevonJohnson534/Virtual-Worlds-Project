@@ -77,5 +77,8 @@ public class EnemyFactory : MonoBehaviour
         Stalker newguy = Instantiate(stalker);
         newguy.transform.parent = transform;
         newguy.transform.position = pos;
+        newguy.playerCamera = playerCamera;
+        newguy.player = player;
+        newguy.playerInput = playerInput;
     }
 }
