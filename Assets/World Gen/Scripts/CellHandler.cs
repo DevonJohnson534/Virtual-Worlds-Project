@@ -3,6 +3,7 @@ using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
+using Unity.AI.Navigation;
 using UnityEngine;
 using Voronoi;
 
@@ -19,6 +20,8 @@ public class CellHandler : MonoBehaviour
     public List<Voronoi.Cell> cells;
     private List<Voronoi.Cell> streetCells;
     private List<Vector3> spawnLocations = new List<Vector3>();
+
+    public NavMeshSurface nav;
 
     public GameObject character;
     
@@ -41,10 +44,12 @@ public class CellHandler : MonoBehaviour
     {
         int limit = (int) (Mathf.Min(streetCells.Count, 20));
 
-        for(int i = 0; i < limit; i++)
+        for(int i = 1; i < limit; i++)
         {
             populateCell(streetCells[i]);
         }
+
+        nav.BuildNavMesh();
 
         determineSpawnPoints();
 
@@ -113,6 +118,13 @@ public class CellHandler : MonoBehaviour
             instantiated.GetComponent<BuildingGenerator>().StartGeneration(dimensions);
         }
     }
+
+
+    private void addToNavmesh(GameObject go)
+    {
+        nav.BuildNavMesh();
+    }
+
 
     private void determineSpawnPoints()
     {
