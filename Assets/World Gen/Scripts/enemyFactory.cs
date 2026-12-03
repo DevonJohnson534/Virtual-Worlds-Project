@@ -21,6 +21,7 @@ public class EnemyFactory : MonoBehaviour
     public float spawnRateSeconds;
     private float lastSpawned = 0f;
     public int enemyLimit;
+    private int stalkercount = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -45,13 +46,14 @@ public class EnemyFactory : MonoBehaviour
 
         if (Vector3.Distance(charPos, pos) <= 64 && enemyCount < enemyLimit)
         {
-            if (Random.Range(0, 9) <= 6)
+            if (Random.Range(0, 9) <= 6 || stalkercount == 2)
             {
                 makeEyeball(pos);
             }
             else
             {
                 makeStalker(pos);
+                stalkercount++;
             }
 
             lastSpawned = Time.time;
