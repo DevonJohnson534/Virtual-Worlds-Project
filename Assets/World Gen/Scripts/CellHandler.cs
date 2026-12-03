@@ -36,7 +36,7 @@ public class CellHandler : MonoBehaviour
         cells = voronoi.getCells(Points);
 
         Streets streets = new Streets(StreetThickness, streetMaterial);
-        streets.fillCell(voronoi.bigSquare());
+
         streetCells = streets.buildStreets(cells);
     }
 

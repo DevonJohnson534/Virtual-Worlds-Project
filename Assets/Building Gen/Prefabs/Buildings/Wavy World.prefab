@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8785336230644452318}
   - component: {fileID: 1767565473202286319}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Wavy World
   m_TagString: Untagged
   m_Icon: {fileID: 0}

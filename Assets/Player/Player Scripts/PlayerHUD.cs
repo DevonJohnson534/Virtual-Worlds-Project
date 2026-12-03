@@ -11,7 +11,8 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] private TextMeshProUGUI healthText;
     [SerializeField] private Image damageFill;
     [SerializeField] private Color damageColor = Color.red;
-    [SerializeField] private float textPulseDuration = 0.2f;
+	 [SerializeField] private Color healColor = Color.green;
+	 [SerializeField] private float textPulseDuration = 0.2f;
 
     [Header("Settings")]
     [SerializeField] private float smoothSpeed = 5f;
@@ -46,7 +47,7 @@ public class PlayerHUD : MonoBehaviour
                 
     }
 
-    public void UpdateHealthBar(float currentHealth, float maxHealth)
+    public void UpdateHealthBar(float currentHealth, float maxHealth, bool useHealColor=false)
     {
         targetFillAmount = Mathf.Clamp01(currentHealth / maxHealth);
         float healthRatioLost = 1 + (damageFill.fillAmount - targetFillAmount); 
@@ -59,12 +60,16 @@ public class PlayerHUD : MonoBehaviour
         //This is from the tween library DOTween, just helps
         //with tweening, makes it a lot more convient. Killing
         // just makes sure prior animations don't overlap.
-        healthText.transform.DOKill();
-        healthText.DOKill();
+        healthText.transform.DOKill(true);
+        healthText.DOKill(true);
 
-        // This mess basically makes the health get big when you take damage, change to red, then get smaller and revert to white.
-        healthText.transform.DOScale(healthRatioLost, textPulseDuration / 2f).SetLoops(2, LoopType.Yoyo);
-        healthText.DOColor(damageColor, textPulseDuration / 2f)
+        Color animationColor = damageColor;
+        if (useHealColor)
+            animationColor = healColor;
+
+		  // This mess basically makes the health get big when you take damage, change to red, then get smaller and revert to white.
+		  healthText.transform.DOScale(healthRatioLost, textPulseDuration / 2f).SetLoops(2, LoopType.Yoyo);
+        healthText.DOColor(animationColor, textPulseDuration / 2f)
             .OnComplete(() => healthText.DOColor(originalColor, textPulseDuration / 2f));
     }
 }

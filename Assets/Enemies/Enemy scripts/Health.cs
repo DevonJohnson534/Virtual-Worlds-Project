@@ -1,3 +1,4 @@
+using Unity.Mathematics;
 using UnityEngine;
 
 public class Health : MonoBehaviour, Damageable
@@ -31,4 +32,8 @@ public class Health : MonoBehaviour, Damageable
             OnDeath?.Invoke(transform.position);
         }
     }
+    public void heal(int healAmount)
+    {
+	     CurrentHealth = math.min(CurrentHealth + healAmount, MaxHealth);
+	 }
 }

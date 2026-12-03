@@ -50,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1767565473202286319, guid: 53dc179d373bd3849a178391f18f76d1, type: 3}
       propertyPath: tilePrototypes.Array.size
-      value: 21
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 1767565473202286319, guid: 53dc179d373bd3849a178391f18f76d1, type: 3}
       propertyPath: firstCollapseInBottomMiddle
@@ -207,7 +207,7 @@ PrefabInstance:
     - target: {fileID: 1767565473202286319, guid: 53dc179d373bd3849a178391f18f76d1, type: 3}
       propertyPath: tilePrototypes.Array.data[21].key
       value: 
-      objectReference: {fileID: -2007500165634898679, guid: a02a7b780d3ccc44f81817581af86e35, type: 3}
+      objectReference: {fileID: -2007500165634898679, guid: 7553127e1a6fed34da61260902330f5c, type: 3}
     - target: {fileID: 1767565473202286319, guid: 53dc179d373bd3849a178391f18f76d1, type: 3}
       propertyPath: tilePrototypes.Array.data[0].value
       value: 10
@@ -294,7 +294,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1767565473202286319, guid: 53dc179d373bd3849a178391f18f76d1, type: 3}
       propertyPath: tilePrototypes.Array.data[21].value
-      value: 0.01
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 4065848141441655881, guid: 53dc179d373bd3849a178391f18f76d1, type: 3}
       propertyPath: m_Name
