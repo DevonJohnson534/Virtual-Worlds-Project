@@ -536,11 +536,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1252409676 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8279103338101705025, guid: 9c2344755fffea0458dd1f67f057cbea, type: 3}
-  m_PrefabInstance: {fileID: 1618563305}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1505808502
 GameObject:
   m_ObjectHideFlags: 0
@@ -815,7 +810,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3659066793766363950, guid: 9c2344755fffea0458dd1f67f057cbea, type: 3}
   m_PrefabInstance: {fileID: 1618563305}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1252409676}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 20a4f34d608480c40abe48bc2946eae9, type: 3}
@@ -3257,7 +3252,7 @@ MonoBehaviour:
   - {fileID: 6980791417498387908, guid: 57c1e637cf6da9e49891f1cc22c98e67, type: 3}
   - {fileID: 6980791417498387908, guid: 7ce85c26b25c69843b9febd847a42fd5, type: 3}
   nav: {fileID: 1505808503}
-  character: {fileID: 1252409676}
+  spawner: {fileID: 222068190}
 --- !u!4 &1760235830
 Transform:
   m_ObjectHideFlags: 0

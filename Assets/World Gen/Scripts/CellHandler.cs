@@ -23,9 +23,9 @@ public class CellHandler : MonoBehaviour
 
     public NavMeshSurface nav;
 
-    public GameObject character;
-    
-    //private Vector3 lastPos = Vector3.zero;
+    [SerializeField]
+    EnemyFactory spawner;
+
 
     void Awake()
     {
@@ -52,43 +52,17 @@ public class CellHandler : MonoBehaviour
         nav.BuildNavMesh();
 
         determineSpawnPoints();
-
-        foreach (Vector3 position in spawnLocations)
-        {
-            if(Random.Range(0,2) == 1)
-            {
-                placeEnemy(position);
-            }
-            else
-            {
-                placeLoot(position);
-            }
-        }
+        print(spawnLocations.Count);
 
     }
 
-
-    /*
     private void Update()
     {
-        Vector3 charPos = character.transform.position;
-
-        if (Vector3.Distance(lastPos, charPos) > 64 || lastPos == Vector3.zero)
+        foreach (Vector3 position in spawnLocations)
         {
-            for (int i = 1; i < streetCells.Count; i++)
-            {
-                Vector3 loc = new Vector3(streetCells[i].getCenter().x, 1, streetCells[i].getCenter().y);
-                if (Vector3.Distance(charPos, loc) <= 40 && !streetCells[i].builtTag)
-                {
-                    populateCell(streetCells[i]);
-                    streetCells[i].builtTag = true;
-                    print("hello");
-                }
-            }
-
-            lastPos = charPos;
+            spawner.makeEnemy(position);
         }
-    }*/
+    }
 
 
     private void populateCell(Voronoi.Cell c)
@@ -104,7 +78,6 @@ public class CellHandler : MonoBehaviour
             int x = Mathf.FloorToInt((plot.boundaries[0].getLength() - 2) / 2);
             int y = Random.Range(7, 23);
             int z = Mathf.FloorToInt((plot.boundaries[1].getLength() - 2) / 2);
-            spawnLocations.Add(origin + new Vector3(0,y * 2,0));
 
             float rotationY = 180 - Mathf.Rad2Deg * Mathf.Atan2(plot.boundaries[0].getDirection().y, plot.boundaries[0].getDirection().x);
             Quaternion rotation = Quaternion.Euler(0f, rotationY, 0f);
@@ -134,10 +107,13 @@ public class CellHandler : MonoBehaviour
 
             foreach(Vector2 corner in corners2D)
             {
-                if(Random.Range(0,corners2D.Length) == 0)
+                Vector3 corner3D = new Vector3(corner.x, 1, corner.y);
+
+                if(!spawnLocations.Contains(corner3D))
                 {
-                    spawnLocations.Add(new Vector3(corner.x, 1, corner.y));
+                    spawnLocations.Add(corner3D);
                 }
+
             }
             
 
