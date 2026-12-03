@@ -9,6 +9,8 @@ public class EnemyFactory : MonoBehaviour
     private PlayerController player;
     [SerializeField]
     private InputHandler playerInput;
+    [SerializeField]
+    public Camera playerCamera;
 
     [SerializeField]
     public Eyeball eyeball;
@@ -16,18 +18,17 @@ public class EnemyFactory : MonoBehaviour
     [SerializeField]
     public Stalker stalker;
 
-    private Vector3 lastPos = Vector3.zero;
-    private int enemyLimit = 5;
-
+    public float spawnRateSeconds;
+    private float lastSpawned = 0f;
+    public int enemyLimit;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         eyeball.player = player;
-
-       /* Stalker newstalker = Instantiate(stalker);
-        newstalker.transform.position = new Vector3(5, 1, 0);
-        */
+        stalker.player = player;
+        stalker.playerCamera = playerCamera;
+        stalker.playerInput = playerInput;
     }
 
 
@@ -37,22 +38,25 @@ public class EnemyFactory : MonoBehaviour
         int enemyCount = transform.childCount;
         Vector3 charPos = player.transform.position;
 
-        if (Vector3.Distance(lastPos, charPos) > 64 || lastPos == Vector3.zero)
+        if(Time.time - lastSpawned < spawnRateSeconds)
         {
-            if (Vector3.Distance(charPos, pos) <= 32 && enemyCount < enemyLimit)
-            {
-                if (Random.Range(0, 9) <= 6)
-                {
-                    makeEyeball(pos);
-                }
-                else
-                {
-                    makeStalker(pos);
-                }
+            return false;
+        }
 
-                lastPos = charPos;
-                return true;
+        if (Vector3.Distance(charPos, pos) <= 64 && enemyCount < enemyLimit)
+        {
+            if (Random.Range(0, 9) <= 6)
+            {
+                makeEyeball(pos);
             }
+            else
+            {
+                makeStalker(pos);
+            }
+
+            lastSpawned = Time.time;
+
+            return true;
         }
 
         return false;

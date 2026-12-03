@@ -406,8 +406,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::enemyFactory
   player: {fileID: 1618563306}
   playerInput: {fileID: 1618563309}
+  playerCamera: {fileID: 1618563310}
   eyeball: {fileID: 2600898307640307948, guid: 965ed66f67607ed46b3400dbc5045b1d, type: 3}
   stalker: {fileID: 4877959850257842028, guid: 8d3d7fd7110a87941859d07a7afb7447, type: 3}
+  spawnRateSeconds: 5
+  enemyLimit: 5
 --- !u!4 &222068191
 Transform:
   m_ObjectHideFlags: 0
@@ -837,6 +840,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf902b0ed6ae8a345b60246d3044aca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputHandler
+--- !u!20 &1618563310 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 6133273958744226604, guid: 9c2344755fffea0458dd1f67f057cbea, type: 3}
+  m_PrefabInstance: {fileID: 1618563305}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1618773460
 GameObject:
   m_ObjectHideFlags: 0
