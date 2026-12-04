@@ -46,7 +46,7 @@ public class EnemyFactory : MonoBehaviour
 
         if (Vector3.Distance(charPos, pos) <= 64 && enemyCount < enemyLimit)
         {
-            if (Random.Range(0, 9) <= 6 || stalkercount == 2)
+            if (Random.Range(0, 9) <= 6 || stalkercount == 1)
             {
                 makeEyeball(pos);
             }
