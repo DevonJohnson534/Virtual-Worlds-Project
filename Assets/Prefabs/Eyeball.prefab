@@ -2439,7 +2439,7 @@ GameObject:
   - component: {fileID: 2676603668392935407}
   - component: {fileID: 6088648805877554938}
   - component: {fileID: 4605911765599678070}
-  m_Layer: 11
+  m_Layer: 6
   m_Name: 'Attack sensor '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2831,7 +2831,7 @@ GameObject:
   - component: {fileID: 3329662761624315652}
   - component: {fileID: 7657215312057107018}
   - component: {fileID: 5162325484470053920}
-  m_Layer: 11
+  m_Layer: 6
   m_Name: Chase  sensor
   m_TagString: Untagged
   m_Icon: {fileID: 0}

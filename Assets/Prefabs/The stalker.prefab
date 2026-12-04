@@ -416,7 +416,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: e05f7ab58a007914b85f5787a05b9582, type: 3}
       propertyPath: m_Name
-      value: The stalker 1
+      value: The stalker
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: e05f7ab58a007914b85f5787a05b9582, type: 3}
       propertyPath: m_Layer
@@ -578,7 +578,7 @@ MonoBehaviour:
   damageConfig: {fileID: 11400000, guid: 61e4207fe3bf4f54d9780d1f2c2e6ca1, type: 2}
   hideableLayers:
     serializedVersion: 2
-    m_Bits: 129
+    m_Bits: 384
   stalkSensor: {fileID: 168438803519067439}
   chaseSensor: {fileID: 5107276450884083241}
   attackSensor: {fileID: 2801987723271251151}
