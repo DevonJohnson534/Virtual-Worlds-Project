@@ -12,11 +12,11 @@ namespace VirtualWorlds.FSM
     {
         [Header("References")]
         [SerializeField]
-        private PlayerController player;
+        public PlayerController player;
         [SerializeField]
-        private InputHandler playerInput;
+        public InputHandler playerInput;
         [SerializeField]
-        private Camera playerCamera;
+        public Camera playerCamera;
 
         [Header("Stalker Models")]
         [SerializeField] private Transform ArmBone;

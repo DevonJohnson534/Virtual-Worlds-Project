@@ -31,6 +31,9 @@ MonoBehaviour:
   - m_enabled: 1
     m_path: Assets/Scenes/StalkerTest.unity
     m_guid: b02f667147977664bb886731bc35c6fd
+  - m_enabled: 1
+    m_path: Assets/World Gen/fewBuildingView.unity
+    m_guid: 110c2866072a8734f8d62c5aa15f67fa
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
