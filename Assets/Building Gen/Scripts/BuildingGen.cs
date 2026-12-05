@@ -299,6 +299,9 @@ namespace BuildingGen
 			Tile collapsedTile = PickTileForCollapse(collapsingCell.possibleTiles);
 			collapsingCell.possibleTiles = new List<Tile> { collapsedTile };
 
+			if (collapsedTile.prototype.name == "Empty")
+				return cords; //don't instantiate empty objects
+
 			TilePrototype instantiated = Instantiate(collapsedTile.prototype, this.transform); //instantiated tiles are children of this building
 			instantiated.gameObject.layer = this.gameObject.layer;
 
