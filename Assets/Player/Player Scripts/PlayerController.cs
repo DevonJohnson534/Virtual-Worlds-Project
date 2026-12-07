@@ -37,6 +37,7 @@ public class PlayerController : MonoBehaviour
 	public float grappleStopDistance = 1.5f;
 	private float grappleSpeedBoost;
 	private float soarTimer = 0f;
+	private bool isBoosted = false;
 
 	private bool _isPulling;
 	private Vector3 _pullTarget;
@@ -62,8 +63,9 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-		if(MovementSpeed == grappleSpeedBoost && _characterController.isGrounded)
+		if(isBoosted && _characterController.isGrounded)
 		{
+			isBoosted = false;
 			MovementSpeed = OriginalMoveSpeed;
 			soarTimer = 0f;
 		}
@@ -72,6 +74,7 @@ public class PlayerController : MonoBehaviour
 			if (grappleDirection.y < 0f)
 			{
 				_vertVelocity += grappleDirection.y * (soarTimer * 0.5f);
+				MovementSpeed += -grappleDirection.y * (soarTimer * 2f);
                 soarTimer -= Time.deltaTime * 0.5f;
             }
 			else
@@ -179,5 +182,6 @@ public class PlayerController : MonoBehaviour
         _vertVelocity = grappleDirection.y * grapplePullSpeed;
 		soarTimer = 1.0f; 
 		MovementSpeed = grappleSpeedBoost;
+		isBoosted = true;
     }
 }
