@@ -37,7 +37,7 @@ public class Grapple : MonoBehaviour
         if (grapplingCdTimer > 0)
             grapplingCdTimer -= Time.deltaTime;
 
-        if (grappling && pulling && !pm.IsPulling) StopGrapple();
+        if (grappling && pulling && (!pm.IsPulling || Keyboard.current.spaceKey.wasPressedThisFrame)) StopGrapple();
     }
 
     private void LateUpdate()

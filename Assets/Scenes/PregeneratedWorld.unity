@@ -90737,7 +90737,7 @@ MonoBehaviour:
   spotSensor: {fileID: 1045850580}
   grabSensor: {fileID: 739217401}
   hideSensitivity: -0.5
-  numOfSpots: 15
+  numOfSpots: 50
   isInAttackRange: 0
   isInChaseRange: 0
   isInStalkRange: 1
