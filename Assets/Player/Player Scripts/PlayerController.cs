@@ -72,12 +72,13 @@ public class PlayerController : MonoBehaviour
 			if (grappleDirection.y < 0f)
 			{
 				_vertVelocity += grappleDirection.y * (soarTimer * 0.5f);
-			}
+                soarTimer -= Time.deltaTime * 0.5f;
+            }
 			else
 			{
 				_vertVelocity = grappleDirection.y  * grapplePullSpeed * (1.5f * soarTimer);
-			}
-			soarTimer-= Time.deltaTime;
+                soarTimer -= Time.deltaTime;
+            }
         }
         if (_isPulling)
         {
