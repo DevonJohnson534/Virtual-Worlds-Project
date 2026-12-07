@@ -175,6 +175,7 @@ namespace VirtualWorlds.FSM
             stalker.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezeAll;
             Quaternion OGRotation = player.transform.rotation;
             target.enabled = false;
+            InputSystem.DisableDevice(Keyboard.current);
 
             // Because the pill is big, for the POV of the stab to work, we need him to be smaller. it effects nothing gamplay
             // wise cuz it only happens in this cutscene.
@@ -288,6 +289,7 @@ namespace VirtualWorlds.FSM
                 yield return new WaitForSeconds(0.01f);
             }
             target.enabled = true;
+            InputSystem.EnableDevice(Keyboard.current);
         }
     }
 }
