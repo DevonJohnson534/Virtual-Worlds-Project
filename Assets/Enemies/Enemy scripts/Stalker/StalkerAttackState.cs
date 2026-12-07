@@ -282,14 +282,14 @@ namespace VirtualWorlds.FSM
             target_x = 0f;
             counter = 0;
             player.transform.rotation = Quaternion.Slerp(player.transform.rotation, OGRotation, 0.2f * Time.deltaTime);
-            while(counter < 80)
+            InputSystem.EnableDevice(Keyboard.current);
+            while (counter < 80)
             {
                 player.transform.rotation = Quaternion.Slerp(player.transform.rotation, OGRotation, 24f * Time.deltaTime);
                 counter++; 
                 yield return new WaitForSeconds(0.01f);
             }
             target.enabled = true;
-            InputSystem.EnableDevice(Keyboard.current);
         }
     }
 }
