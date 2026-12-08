@@ -1083,7 +1083,7 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
-  m_Intensity: 1
+  m_Intensity: 0.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -3559,7 +3559,7 @@ MonoBehaviour:
   numberOfCells: 20
   minDistance: 15
   StreetThickness: 5
-  streetMaterial: {fileID: 2100000, guid: d57c97cd95636a44e8dcfd5acb607888, type: 2}
+  streetMaterial: {fileID: 2100000, guid: fa8ff98418635b24b8ee8d1aa848cf72, type: 2}
   prefabs:
   - {fileID: 5132662550869475955, guid: 1905e3b44b356d944888bfa84119ac6d, type: 3}
   - {fileID: 5132662550869475955, guid: 7a39d4c4500a7064aaaeafe707446d04, type: 3}

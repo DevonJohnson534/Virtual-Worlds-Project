@@ -2587,7 +2587,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 1.3e-44}
+  m_BoundingSphereOverride: {x: 1.044e-42, y: 1.044e-42, z: 0, w: -5.463627e+28}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
@@ -7763,7 +7763,7 @@ MonoBehaviour:
   launchSpot: {fileID: 7510120363575727639}
   losMask:
     serializedVersion: 2
-    m_Bits: 1153
+    m_Bits: 1409
   aimOffset: {x: 0, y: -0.9, z: 0}
   shootParticleSystem: {fileID: 4781275232375859889}
   turnSpeedAgro: 5
@@ -7798,7 +7798,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.564
   m_Pitch: 0.8
   Loop: 0
   Mute: 0
@@ -7842,7 +7842,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0.2
+      value: 0.5
       inSlope: 0
       outSlope: 0
       tangentMode: 0
