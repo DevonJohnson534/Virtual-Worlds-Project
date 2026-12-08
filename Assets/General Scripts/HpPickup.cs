@@ -7,6 +7,7 @@ public class HpPickup : MonoBehaviour
 	public int healAmount;
 	public AudioClip healSound;
 
+	private bool wasPickedUp = false;
 	private AudioSource audioSource;
 	public void Start()
 	{
@@ -16,7 +17,7 @@ public class HpPickup : MonoBehaviour
 	{
 		Health health;
 		PlayerHUD hud;
-		if (other.gameObject.TryGetComponent<Health>(out health) && other.gameObject.TryGetComponent<PlayerHUD>(out hud))
+		if (!wasPickedUp && other.gameObject.TryGetComponent<Health>(out health) && other.gameObject.TryGetComponent<PlayerHUD>(out hud))
 		{
 			if (health.CurrentHealth < health.MaxHealth)
 			{
@@ -26,6 +27,7 @@ public class HpPickup : MonoBehaviour
 
 				Destroy(gameObject,2f);
 				this.GetComponent<MeshRenderer>().enabled = false;
+				wasPickedUp = true;
 				this.enabled = false;
 			}
 		}
