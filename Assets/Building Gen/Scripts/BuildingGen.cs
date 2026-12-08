@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -39,7 +40,7 @@ namespace BuildingGen
 
 		private bool firstCollapse = true; //gives more control over the first tile that is collapsed
 
-		public void StartGeneration(Vector3Int _dimensions)
+		public IEnumerator StartGeneration(Vector3Int _dimensions)
 		{
 			dimensions = _dimensions;
 			if (enforceMinSize)
@@ -66,6 +67,7 @@ namespace BuildingGen
 					Vector3Int cords = CollapseCell(collapseCandidates);
 					PropagateConstraints(cords);
 				}
+				yield return null;
 			}
 		}
 

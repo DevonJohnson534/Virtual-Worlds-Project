@@ -1,10 +1,9 @@
 using BuildingGen;
-using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using Unity.AI.Navigation;
 using UnityEngine;
+using UnityEngine.Rendering;
 using Voronoi;
 
 public class CellHandler : MonoBehaviour
@@ -26,38 +25,92 @@ public class CellHandler : MonoBehaviour
     [SerializeField]
     EnemyFactory spawner;
 
+    public Camera generationCam;
+    public GameObject playerObject;
+    public Camera playerCam;
 
-    void Awake()
+    private bool doneGenerating = false;
+
+
+    void Start()
     {
-        Vector2 outerBounds = new Vector2(boundDistance, boundDistance);
-        List<Vector2> Points = RandomPoints.getRandomPoints(outerBounds, numberOfCells, minDistance);
+		  playerObject.SetActive(false);
+        generationCam.enabled = true;
 
-        VoronoiDiagram voronoi = new VoronoiDiagram(boundDistance);
-        cells = voronoi.getCells(Points);
+		  StartCoroutine(Generate());
+	 }
 
-        Streets streets = new Streets(StreetThickness, streetMaterial);
+	//fog stuff copy pasted from here https://discussions.unity.com/t/how-do-i-turn-off-fog-on-a-specific-camera-using-urp/903128/12
+	// Unity calls this method automatically when it enables this component
+	private void OnEnable()
+	{
+		// Add WriteLogMessage as a delegate of the RenderPipelineManager.beginCameraRendering event
+		RenderPipelineManager.beginCameraRendering += BeginRender;
+		RenderPipelineManager.endCameraRendering += EndRender;
+	}
 
-        streetCells = streets.buildStreets(cells);
-    }
+	// Unity calls this method automatically when it disables this component
+	private void OnDisable()
+	{
+		// Remove WriteLogMessage as a delegate of the  RenderPipelineManager.beginCameraRendering event
+		RenderPipelineManager.beginCameraRendering -= BeginRender;
+		RenderPipelineManager.endCameraRendering -= EndRender;
+	}
 
-    private void Start()
-    {
-        int limit = (int) (Mathf.Min(streetCells.Count, 20));
+	void BeginRender(ScriptableRenderContext context, Camera camera)
+	{
+		if (camera.name == "GenerationCamera")
+		{
+         //Debug.Log("fog off");
+			RenderSettings.fog = false;
+		}
+	}
+	void EndRender(ScriptableRenderContext context, Camera camera)
+	{
+		if (camera.name == "GenerationCamera")
+		{
+			//Debug.Log("fog on");
+			RenderSettings.fog = true;
+		}
+	}
+   //end fog stuff
 
-        for(int i = 1; i < limit; i++)
-        {
-            populateCell(streetCells[i]);
-        }
+	private IEnumerator Generate()
+   {
+      //was in Awake()
+		Vector2 outerBounds = new Vector2(boundDistance, boundDistance);
+		List<Vector2> Points = RandomPoints.getRandomPoints(outerBounds, numberOfCells, minDistance);
 
-        nav.BuildNavMesh();
+		VoronoiDiagram voronoi = new VoronoiDiagram(boundDistance);
+		cells = voronoi.getCells(Points);
 
-        determineSpawnPoints();
-        print(spawnLocations.Count);
+		Streets streets = new Streets(StreetThickness, streetMaterial);
+		streetCells = streets.buildStreets(cells);
+		yield return null;
 
-    }
+		//was in Start()
+		int limit = (int)(Mathf.Min(streetCells.Count, 20));
+
+		for (int i = 1; i < limit; i++)
+		{
+			yield return StartCoroutine(populateCell(streetCells[i])); //start coroutine purgatory
+		}
+
+		nav.BuildNavMesh();
+
+		determineSpawnPoints();
+		print(spawnLocations.Count);
+
+		doneGenerating = true;
+
+		playerObject.SetActive(true);
+		generationCam.enabled = false;
+      generationCam.gameObject.SetActive(false);
+	}
 
     private void Update()
     {
+        if (!doneGenerating) return;
         foreach (Vector3 position in spawnLocations)
         {
             spawner.makeEnemy(position);
@@ -65,7 +118,7 @@ public class CellHandler : MonoBehaviour
     }
 
 
-    private void populateCell(Voronoi.Cell c)
+    private IEnumerator populateCell(Voronoi.Cell c)
     {
         List<Voronoi.Cell> plots = CellBuildings.getConstructionZones(c);
 
@@ -88,7 +141,7 @@ public class CellHandler : MonoBehaviour
 
             GameObject instantiated = Instantiate(prefabs[prefabIndex], origin, rotation);
             Vector3Int dimensions = new Vector3Int(x, y, z);
-            instantiated.GetComponent<BuildingGenerator>().StartGeneration(dimensions);
+            yield return StartCoroutine(instantiated.GetComponent<BuildingGenerator>().StartGeneration(dimensions));
         }
     }
 
