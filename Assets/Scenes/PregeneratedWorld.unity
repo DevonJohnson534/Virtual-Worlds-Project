@@ -23060,9 +23060,9 @@ PrefabInstance:
       propertyPath: m_Speed
       value: 5
       objectReference: {fileID: 0}
-    - target: {fileID: 839478680901584964, guid: 965ed66f67607ed46b3400dbc5045b1d, type: 3}
-      propertyPath: m_PlayOnAwake
-      value: 0
+    - target: {fileID: 333849956013582052, guid: 965ed66f67607ed46b3400dbc5045b1d, type: 3}
+      propertyPath: m_Radius
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 2600898307640307948, guid: 965ed66f67607ed46b3400dbc5045b1d, type: 3}
       propertyPath: player
@@ -23146,7 +23146,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9220834749041271853, guid: 965ed66f67607ed46b3400dbc5045b1d, type: 3}
       propertyPath: m_Name
-      value: Eyeball (12)
+      value: Eyeball 3x size
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
