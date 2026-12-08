@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Unity.GraphToolkit.Editor;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -7,6 +8,7 @@ public class PlayerController : MonoBehaviour
 	public Transform CameraTransform;
 	public float MovementSpeed = 10f, sprintMultiplier = 1.6f, RotationSpeed = 0.1f, JumpForce = 10f, Gravity = -30f;
 	public float MinPitch = -85f, MaxPitch = 85f;
+	public float OriginalMoveSpeed = 10f;
 
 	public bool freeze;
 
@@ -24,14 +26,18 @@ public class PlayerController : MonoBehaviour
 	private float _rotationY;
 	private float _rotationX;
 	private float _vertVelocity;
+	private Vector3 grappleDirection;
 
-	private Vector3 _horizontalVelocity;
+    private Vector3 _horizontalVelocity;
 	private Vector3 _smoothDampRef;
 	private AudioSource audioSource;
 
 	[Header("Grapple Pull")]
 	public float grapplePullSpeed = 25f;
 	public float grappleStopDistance = 1.5f;
+	private float grappleSpeedBoost;
+	private float soarTimer = 0f;
+	private bool isBoosted = false;
 
 	private bool _isPulling;
 	private Vector3 _pullTarget;
@@ -39,7 +45,8 @@ public class PlayerController : MonoBehaviour
 
 	void Start()
 	{
-		_characterController = GetComponent<CharacterController>();
+        grappleSpeedBoost = grapplePullSpeed * 1.2f;
+        _characterController = GetComponent<CharacterController>();
 		audioSource = GetComponent<AudioSource>();
 		lastAttackTime = Time.time;
 
@@ -56,6 +63,26 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+		if(isBoosted && _characterController.isGrounded)
+		{
+			isBoosted = false;
+			MovementSpeed = OriginalMoveSpeed;
+			soarTimer = 0f;
+		}
+		if (soarTimer > 0f)
+		{
+			if (grappleDirection.y < 0f)
+			{
+				_vertVelocity += grappleDirection.y * (soarTimer * 0.5f);
+				MovementSpeed += -grappleDirection.y * (soarTimer * 2f);
+                soarTimer -= Time.deltaTime * 0.5f;
+            }
+			else
+			{
+				_vertVelocity = grappleDirection.y  * grapplePullSpeed * (1.5f * soarTimer);
+                soarTimer -= Time.deltaTime;
+            }
+        }
         if (_isPulling)
         {
             Vector3 toTarget = _pullTarget - transform.position;
@@ -149,6 +176,12 @@ public class PlayerController : MonoBehaviour
     {
         if (!_isPulling) return;
         _isPulling = false;
-        _vertVelocity = 0f;   // so you don't drop with built-up gravity afterward
+
+		grappleDirection = (_pullTarget - transform.position).normalized;
+
+        _vertVelocity = grappleDirection.y * grapplePullSpeed;
+		soarTimer = 1.0f; 
+		MovementSpeed = grappleSpeedBoost;
+		isBoosted = true;
     }
 }

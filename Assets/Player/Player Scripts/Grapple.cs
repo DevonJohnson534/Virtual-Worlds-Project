@@ -37,7 +37,7 @@ public class Grapple : MonoBehaviour
         if (grapplingCdTimer > 0)
             grapplingCdTimer -= Time.deltaTime;
 
-        if (grappling && pulling && !pm.IsPulling) StopGrapple();
+        if (grappling && pulling && (!pm.IsPulling || Keyboard.current.spaceKey.wasPressedThisFrame)) StopGrapple();
     }
 
     private void LateUpdate()
@@ -56,7 +56,6 @@ public class Grapple : MonoBehaviour
         if(Physics.Raycast(cam.position, cam.forward, out hit, maxGrappleDistance, isGrappleable))
         {
             grapplePoint = hit.point;
-            pm.freeze = true;
             Invoke(nameof(ExecuteGrapple), grappleDelayTime);
         } else
         {
@@ -71,7 +70,6 @@ public class Grapple : MonoBehaviour
 
     private void ExecuteGrapple()
     {
-        pm.freeze = false;
         pm.StartPull(grapplePoint);
         pulling = true;
     }
@@ -83,7 +81,6 @@ public class Grapple : MonoBehaviour
         grappling = false;
         pulling = false;
 
-        pm.freeze = false;
         pm.StopPull();
 
         grapplingCdTimer = grapplingCd;

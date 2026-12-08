@@ -9,7 +9,8 @@ public class InputHandler : MonoBehaviour
 	private InputAction _moveAction, _LookAction, _jumpAction, _sprintAction, _attackAction;
 	void Start()
 	{
-		_moveAction = InputSystem.actions.FindAction("Move");
+        InputSystem.EnableDevice(Keyboard.current);
+        _moveAction = InputSystem.actions.FindAction("Move");
 		_LookAction = InputSystem.actions.FindAction("Look");
 		_jumpAction = InputSystem.actions.FindAction("Jump");
 		_sprintAction = InputSystem.actions.FindAction("Sprint");
