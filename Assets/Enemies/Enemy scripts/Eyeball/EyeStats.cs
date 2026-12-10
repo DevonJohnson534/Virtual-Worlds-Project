@@ -4,6 +4,7 @@ using VirtualWorlds.FSM;
 public class EyeStats : MonoBehaviour
 {
     private AudioSource audioSource;
+    private Eyeball eyeball;
     public AudioClip[] hurtSounds;
     public AudioClip deathSound;
     public Health health;
@@ -17,7 +18,9 @@ public class EyeStats : MonoBehaviour
         health.OnTakeDamage += TakeDamage;
         health.OnDeath += Die;
         audioSource = GetComponent<AudioSource>();
-   }
+		  eyeball = GetComponentInParent<Eyeball>();
+
+	}
 
 
     private void TakeDamage(int damage)
@@ -28,7 +31,9 @@ public class EyeStats : MonoBehaviour
             //audioSource.PlayOneShot(hurtSound);
             audioSource.PlayOneShot(hurtSounds[Random.Range(0, hurtSounds.Length)], 0.5f);
         }
-    }
+        eyeball.forcePlayerDetection();
+
+	 }
 
     private void Die(Vector3 position)
     {

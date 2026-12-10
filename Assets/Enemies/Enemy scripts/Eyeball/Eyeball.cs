@@ -106,6 +106,15 @@ namespace VirtualWorlds.FSM
 
 		}
 
+		public void forcePlayerDetection() //meant to be called when hurt
+		{
+			if (!awareOfPlayer)
+			{
+				enemyFSM.Trigger(EyeStateEvent.DetectPlayer);
+				awareOfPlayer = true;
+			}
+		}
+
 		private void chasePlayerSensor_OnPlayerEnter(Transform player)
 		{
 			enemyFSM.Trigger(EyeStateEvent.DetectPlayer);
